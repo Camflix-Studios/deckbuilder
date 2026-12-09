@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "modifiers": [
+    {
+      "id": "counterfeit_coin",
+      "name": "Counterfeit Coin",
+      "cost": 4,
+      "rarity": "common",
+      "hook": "on_card_scored",
+      "description": "Each face card (J, Q, K) played gives +4 chips.",
+      "effect": {
+        "kind": "ADD_CHIPS",
+        "amount": 4,
+        "condition": {
+          "face_card": true
+        }
+      }
+    },
+    {
+      "id": "salt_heart",
+      "name": "Salt Heart",
+      "cost": 5,
+      "rarity": "common",
+      "hook": "on_card_scored",
+      "description": "Each heart card played gives +3 chips.",
+      "effect": {
+        "kind": "ADD_CHIPS",
+        "amount": 3,
+        "condition": {
+          "suit": "hearts"
+        }
+      }
+    },
+    {
+      "id": "chipped_fang",
+      "name": "Chipped Fang",
+      "cost": 5,
+      "rarity": "common",
+      "hook": "on_card_scored",
+      "description": "Each spade card played gives +3 chips.",
+      "effect": {
+        "kind": "ADD_CHIPS",
+        "amount": 3,
+        "condition": {
+          "suit": "spades"
+        }
+      }
+    },
+    {
+      "id": "odd_rock",
+      "name": "Odd Rock",
+      "cost": 4,
+      "rarity": "common",
+      "hook": "on_card_scored",
+      "description": "Each 2, 3, 4, or 5 played gives +5 chips.",
+      "effect": {
+        "kind": "ADD_CHIPS",
+        "amount": 5,
+        "condition": {
+          "ranks": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      }
+    },
+    {
+      "id": "brass_knuckles",
+      "name": "Brass Knuckles",
+      "cost": 6,
+      "rarity": "common",
+      "hook": "on_hand_scored",
+      "description": "+2 Mult if the played hand contains exactly 5 cards.",
+      "effect": {
+        "kind": "ADD_MULT",
+        "amount": 2,
+        "condition": {
+          "card_count": 5
+        }
+      }
+    },
+    {
+      "id": "swindler",
+      "name": "Swindler",
+      "cost": 7,
+      "rarity": "uncommon",
+      "hook": "on_hand_scored",
+      "description": "+4 Mult if the hand is a Pair.",
+      "effect": {
+        "kind": "ADD_MULT",
+        "amount": 4,
+        "condition": {
+          "hand_type": "PAIR"
+        }
+      }
+    },
+    {
+      "id": "cascade",
+      "name": "Cascade",
+      "cost": 8,
+      "rarity": "uncommon",
+      "hook": "on_hand_scored",
+      "description": "+8 Mult if the hand is a Two Pair.",
+      "effect": {
+        "kind": "ADD_MULT",
+        "amount": 8,
+        "condition": {
+          "hand_type": "TWO_PAIR"
+        }
+      }
+    },
+    {
+      "id": "moonlit_tide",
+      "name": "Moonlit Tide",
+      "cost": 9,
+      "rarity": "uncommon",
+      "hook": "on_hand_scored",
+      "description": "+3 Mult if at least 3 scoring cards share a suit.",
+      "effect": {
+        "kind": "ADD_MULT",
+        "amount": 3,
+        "condition": {
+          "min_same_suit": 3
+        }
+      }
+    },
+    {
+      "id": "house_of_cards",
+      "name": "House of Cards",
+      "cost": 10,
+      "rarity": "rare",
+      "hook": "on_hand_scored",
+      "description": "x2 Mult if the hand is a Full House.",
+      "effect": {
+        "kind": "MULT_MULT",
+        "amount": 2,
+        "condition": {
+          "hand_type": "FULL_HOUSE"
+        }
+      },
+      "synergy_with": [
+        "swindler",
+        "cascade"
+      ]
+    },
+    {
+      "id": "toll_collector",
+      "name": "Toll Collector",
+      "cost": 8,
+      "rarity": "uncommon",
+      "hook": "on_round_end",
+      "description": "Gain $2 at end of round if you played at least 2 Pairs this round.",
+      "effect": {
+        "kind": "ADD_MONEY",
+        "amount": 2,
+        "condition": {
+          "pairs_played_min": 2
+        }
+      }
+    }
+  ]
+}

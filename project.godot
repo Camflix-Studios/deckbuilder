@@ -1,0 +1,16 @@
+[application]
+
+config/name="Deckbuilder"
+config/description="Original mobile roguelike deckbuilder with poker-style scoring synergies."
+run/main_scene="res://src/scenes/main.tscn"
+config/features=PackedStringArray("4.3")
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/handheld/orientation=1
+
+[autoload]
+
+; RunState autoload is added here once run_state.gd lands.

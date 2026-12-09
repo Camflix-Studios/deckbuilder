@@ -1,0 +1,16 @@
+# Godot 4 cache
+.godot/
+*.translation
+export/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.tmp
+
+# Secrets - never commit keystores or signing material
+*.keystore
+*.jks
+keystore.properties
